@@ -20,6 +20,10 @@ Aplicação independente para criar livros infantis personalizados com apoio de 
 - GitHub Pages ainda não está publicado: o workflow `.github/workflows/pages.yml` só roda manualmente e a URL do projeto retornou 404 na última verificação. A existência do workflow não significa que o site foi implantado.
 - A issue [RELEASE-001](https://github.com/aloisiocosta-professor/ai-childrens-book-creator/issues/8) acompanha os gates e pendências de release.
 
+## Experimentar sem API
+
+Com Python 3, execute `python3 -m http.server 5500 --bind 127.0.0.1 --directory frontend` na raiz (Windows: substitua `python3` por `py`). Com `apiBaseUrl` vazio em [frontend/config.js](frontend/config.js), abra http://localhost:5500. Use um apelido inventado, idade 6 e tema Jardim. Espere oito páginas para revisar. A demonstração local não precisa de API, banco ou chave OpenAI. No fluxo com backend, confira `http://localhost:3000/healthz`: o JSON esperado contém `"status":"ok"`, que por si só não testa a geração.
+
 ## Rodar localmente
 
 Requer Node.js 24+ e Python 3.
@@ -29,7 +33,7 @@ No terminal 1, na raiz do repositório:
 ```sh
 cp .env.example .env
 cd backend
-npm install
+npm ci
 npm run dev
 ```
 
